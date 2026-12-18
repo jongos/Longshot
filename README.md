@@ -4,18 +4,27 @@
 
 **UI/UX Testing for Agents**
 
-Give Longshot an interface. It selects important tasks, follows the journeys and reports what works, what gets in the way and how to verify a fix. Want to direct the review? Supply your user roles and workflows.
+Longshot gives your agent a job to do in your app or website. It follows the visible route, checks the result and shows you where the workflow breaks down. Let it choose the tasks or give it a role and a goal.
+
+[Get started](#give-it-a-goal) · [Read a sample report](examples/synthetic-evidence-bundle/report.md) · [Visit the website](https://jongos.github.io/Longshot/)
 
 ## Put It to Work
 
-- **Before shipping:** test whether someone can find and complete a core task.
+- **Before shipping:** see which cues lead to a core action and where the agent needs help.
 - **After an interruption:** check whether drafts, choices and context survive leaving and returning.
 - **When “done” is unclear:** distinguish a success message from a result that can actually be found and used.
 - **Beyond the default path:** examine relevant keyboard, zoom and narrow-screen conditions.
 
-Longshot checks success against your goal. A queue receipt can prove an export was submitted. If you needed a usable file, Longshot reports what remains unverified and avoids submitting a duplicate.
+### What counts as done?
 
-Each finding includes the starting state, actions, observed result and an acceptance test.
+Suppose an export screen says “Queued.” The same evidence supports different conclusions depending on your goal.
+
+| Your goal | What Longshot can report |
+| --- | --- |
+| Submit the export | **Completed** if the queue receipt identifies the requested export. |
+| Get a usable file | **Uncertain** until the file can be opened and its contents checked. |
+
+Longshot records the last verified step and avoids submitting a duplicate. Each finding includes the starting state, actions, observed result and an acceptance test.
 
 Longshot looks for hidden choices, unclear action scope, lost context and terminology that makes the task harder. These checks follow the workflow you need tested.
 
@@ -47,7 +56,16 @@ Longshot also checks successful journeys for hidden workarounds and whether impo
 
 Use a compatible agent with authorized browser or application access. [Read the skill](skills/longshot-human-centered-ui/SKILL.md) for the review method and [setup details](REFERENCE.md#install-and-invoke) for alternatives.
 
-[Visit the website](https://jongos.github.io/Longshot/) · [See an example report](REFERENCE.md#a-finding-you-can-act-on)
+## How to Read the Evidence
+
+A follow-up report with no findings can still leave the original problem untested. In the [illustrative two-run bundle](examples/synthetic-evidence-bundle/), opening an existing draft succeeds. That leaves one question unanswered. Does **unsaved** text survive a trip to the reference page?
+
+The [optional JSON export](skills/longshot-human-centered-ui/references/report-schema.json) requires evidence references for completed tasks, verified capabilities, reproduction attempts and passed or failed checks. A reviewer still needs to check what each artifact proves.
+
+Longshot provides an agent walkthrough. Claims about how people feel or how often they succeed require human research.
+
+- [Draft editor demo](validation/demo/README.md) — two offline variants and a replay worksheet are ready. Capture and independent review are pending.
+- [Benchmark plan](validation/pilot-v1.md) — candidate sources, scoring rules and a bounded comparison with a plain agent prompt. No human benchmark results are claimed.
 
 ## In the Hex Men Family
 
