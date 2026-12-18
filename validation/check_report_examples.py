@@ -5,11 +5,11 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = json.loads((ROOT / 'skills/longshot-human-centered-ui/references/report-schema.json').read_text())
+SCHEMA = json.loads((ROOT / 'skills/longshot-human-centered-ui/references/report-schema.json').read_text(encoding='utf-8'))
 Draft202012Validator.check_schema(SCHEMA)
 validator = Draft202012Validator(SCHEMA)
 bundle = ROOT / 'examples/synthetic-evidence-bundle'
-runs = [json.loads((bundle / f'run-00{i}.json').read_text()) for i in (1, 2)]
+runs = [json.loads((bundle / f'run-00{i}.json').read_text(encoding='utf-8')) for i in (1, 2)]
 
 def references(report):
     evidence_ids = [e['id'] for e in report['evidence']]
@@ -27,10 +27,12 @@ def references(report):
     walk(report)
     for item in report['evidence']:
         path, _, fragment = item['locator'].partition('#')
-        artifact = bundle / path
+        artifact = (bundle / path).resolve()
+        if not artifact.is_relative_to(bundle.resolve()):
+            raise ValueError('artifact outside example bundle')
         assert artifact.is_file(), 'missing artifact'
         if fragment:
-            headings = [line[3:].lower().replace(':', '').replace(' ', '-') for line in artifact.read_text().splitlines() if line.startswith('## ')]
+            headings = [line[3:].lower().replace(':', '').replace(' ', '-') for line in artifact.read_text(encoding='utf-8').splitlines() if line.startswith('## ')]
             assert fragment in headings, 'missing artifact anchor'
 
 for run in runs:
@@ -60,4 +62,44 @@ bad = copy.deepcopy(runs[0]); bad['findings'][0]['evidence_ids'] = ['missing']
 try: references(bad)
 except AssertionError: pass
 else: raise AssertionError('dangling reference accepted')
-print('PASS: two examples, artifact/reference integrity, prior-finding coverage, resolution evidence gates, empty/blank reproduction steps, version and coverage negatives.')
+bad = copy.deepcopy(runs[0])
+bad['findings'][0]['steps'] = ['  \t']
+rejected(bad)
+
+for section, field, values in (
+    ('journeys', 'outcome', ('completed',)),
+    ('capabilities', 'coverage', ('verified',)),
+    ('comparisons', 'status', ('reproduced', 'not_reproduced')),
+):
+    for value in values:
+        report = copy.deepcopy(runs[1])
+        row = report[section][0]
+        row[field] = value
+        row['evidence_ids'] = ['E-003']
+        validator.validate(report)  # Structural controls only.
+        for invalid in ([], [' ']):
+            row['evidence_ids'] = invalid
+            rejected(report)
+
+for name in ('acceptance_check', 'original_obstacle_check', 'preserved_behavior_check'):
+    for result in ('passed', 'failed'):
+        report = copy.deepcopy(runs[1])
+        check = report['comparisons'][0][name]
+        check['result'] = result
+        rejected(report)
+        check['evidence_ids'] = ['E-003']
+        validator.validate(report)
+
+limited = copy.deepcopy(runs[1])
+limited['journeys'][0].update(outcome='uncertain', evidence_ids=[])
+validator.validate(limited)
+bad = copy.deepcopy(runs[1])
+bad['evidence'][0]['locator'] = '../../README.md'
+try:
+    references(bad)
+except ValueError:
+    pass
+else:
+    raise AssertionError('artifact outside bundle accepted')
+
+print('PASS: examples, local artifacts, references, coverage, outcomes, retests, resolution, steps and version.')

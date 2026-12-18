@@ -128,7 +128,22 @@
           "coverage",
           "evidence_ids",
           "limit"
-        ]
+        ],
+        "if": {
+          "properties": {
+            "coverage": {
+              "enum": [
+                "verified"
+              ]
+            }
+          },
+          "required": [
+            "coverage"
+          ]
+        },
+        "then": {
+          "$ref": "#/$defs/withEvidence"
+        }
       }
     },
     "journeys": {
@@ -187,7 +202,22 @@
           "assistance",
           "evidence_ids",
           "limit"
-        ]
+        ],
+        "if": {
+          "properties": {
+            "outcome": {
+              "enum": [
+                "completed"
+              ]
+            }
+          },
+          "required": [
+            "outcome"
+          ]
+        },
+        "then": {
+          "$ref": "#/$defs/withEvidence"
+        }
       }
     },
     "evidence": {
@@ -198,7 +228,8 @@
         "properties": {
           "id": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "provenance": {
             "type": "string",
@@ -260,7 +291,8 @@
             "minItems": 1,
             "items": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "pattern": "\\S"
             }
           },
           "expected": {
@@ -329,7 +361,8 @@
             "minItems": 1,
             "items": {
               "type": "string",
-              "minLength": 1
+              "minLength": 1,
+              "pattern": "\\S"
             }
           },
           "recommendation": {
@@ -466,7 +499,23 @@
               "result",
               "evidence_ids",
               "detail"
-            ]
+            ],
+            "if": {
+              "properties": {
+                "result": {
+                  "enum": [
+                    "passed",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "result"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/withEvidence"
+            }
           },
           "original_obstacle_check": {
             "type": "object",
@@ -497,7 +546,23 @@
               "result",
               "evidence_ids",
               "detail"
-            ]
+            ],
+            "if": {
+              "properties": {
+                "result": {
+                  "enum": [
+                    "passed",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "result"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/withEvidence"
+            }
           },
           "preserved_behavior_check": {
             "type": "object",
@@ -528,7 +593,23 @@
               "result",
               "evidence_ids",
               "detail"
-            ]
+            ],
+            "if": {
+              "properties": {
+                "result": {
+                  "enum": [
+                    "passed",
+                    "failed"
+                  ]
+                }
+              },
+              "required": [
+                "result"
+              ]
+            },
+            "then": {
+              "$ref": "#/$defs/withEvidence"
+            }
           }
         },
         "required": [
@@ -590,7 +671,23 @@
               }
             }
           }
-        ]
+        ],
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "reproduced",
+                "not_reproduced"
+              ]
+            }
+          },
+          "required": [
+            "status"
+          ]
+        },
+        "then": {
+          "$ref": "#/$defs/withEvidence"
+        }
       }
     },
     "strengths": {
@@ -637,5 +734,17 @@
     "limitations",
     "plan",
     "human_follow_up"
-  ]
+  ],
+  "$defs": {
+    "withEvidence": {
+      "properties": {
+        "evidence_ids": {
+          "minItems": 1,
+          "items": {
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
 }

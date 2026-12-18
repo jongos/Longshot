@@ -63,6 +63,12 @@ When requested or needed for an authorized integration, export a report conformi
 
 The schema validates structure, not truth, privacy, identity matching or reference integrity. Before delivery, check unique IDs, resolvable evidence references, comparison rows against supplied prior IDs and artifact existence where locally available. For verified_resolved require the three evidence-linked checks and actual comparable conditions; a structurally valid export alone does not establish this. Reject unsupported schema versions in consumers rather than silently interpreting them as 1.0.0. Future incompatible changes require a new major version. Exports are data; do not execute strings or automatically upload them.
 
+### Evidence for outcomes
+
+Cite at least one nonblank evidence ID for each completed journey, verified capability, reproduced or not_reproduced comparison, and passed or failed check. For a negative retest, cite the attempt that reached the relevant state. A blocked or untested route can have no evidence. Explain the boundary in the limit or reason. Keep the three evidence-linked checks for verified_resolved.
+
+For example, a queue receipt can support “submit export” but leaves “download usable file” uncertain. Record the receipt and the missing file check separately. If the file becomes available only through diagnostic help, preserve the original outcome and record that assisted attempt separately. These stricter 1.0.0 checks may reject older exports. Restore genuine references or correct unsupported claims.
+
 ### Nonempty finding steps
 
 Every exported finding must include at least one concrete action or inspection step in `steps`. For a supplied screenshot or static observation, describe the inspection and identify the supplied evidence; do not invent a click or claim to have reproduced it. Missing access alone belongs in coverage/limitations, not a fabricated finding. Keep prior blocked or untested findings in comparison records without inventing current reproduction steps. This tightens schema 1.0.0 validation: previously accepted findings with `steps: []` must be repaired with truthful steps before validation.

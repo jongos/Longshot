@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 - Evidence for task outcomes
+
+Distinguish accepted requests from completed work and avoid duplicate retries. Schema 1.0.0 now rejects whitespace-only steps and requires evidence references for completed journeys, verified capabilities, positive and negative reproduction attempts, and passed or failed checks. Older exports may need correction. Structural checks cannot verify the meaning of evidence.
+
 ## 2026-10-24 - Public Links and Reproducible Validation
 
 **Changed:** #4 replaces private companion destinations with plain-text availability labels. #5 requires nonempty finding steps, with truthful static-inspection guidance and empty/blank-step negative checks. Existing schema 1.0.0 exports with empty steps now fail validation. #6 adds a validation index; #7 moves development follow-ups below user guidance; #8 documents isolated setup, pins a development dependency and adds push/PR CI.
