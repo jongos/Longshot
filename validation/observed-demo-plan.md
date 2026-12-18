@@ -1,6 +1,6 @@
 # Observed demonstration plan — issue #2
 
-Planning only. Major tests and fixture execution remain paused. No fixture was implemented or run for this document.
+The [offline fixture and capture worksheet](demo/README.md) are prepared. Execution and independent replay remain paused. No observations have been collected.
 
 ## Bounded demonstration
 

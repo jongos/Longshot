@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Draft desk</title>
+<style>
+body { max-width: 34rem; margin: 8vh auto; padding: 1rem; font: 1.1rem/1.5 system-ui; color: #173342; background: #faf9f5 }
+textarea, button { font: inherit; padding: .6rem; border: 1px solid #315365; border-radius: .4rem }
+textarea { display: block; box-sizing: border-box; width: 100%; margin: .5rem 0 1rem }
+button { background: #fff; color: inherit; cursor: pointer; margin-bottom: .5rem }
+button:last-child { background: #173342; color: white }
+:focus-visible { outline: 3px solid #ad4900; outline-offset: 3px }
+#record { white-space: pre-wrap; overflow-wrap: anywhere }
+</style>
+<main>
+<h1>Draft desk</h1>
+<section id="editor">
+<label for="note">Draft</label>
+<textarea rows="5" id="note" required></textarea>
+<button id="lookup">View reference</button>
+<button id="review">Review draft</button>
+</section>
+<section id="reference" hidden>
+<h2>Reference</h2>
+<p>Room 42</p>
+<button id="back">Return to draft</button>
+</section>
+<section id="preview" hidden>
+<h2>Review draft</h2>
+<p id="copy"></p>
+<button id="cancel">Cancel</button>
+<button id="save">Save draft</button>
+</section>
+<section id="saved" hidden>
+<h2>Saved draft</h2>
+<p id="record"></p>
+<p>Available in this page until reload.</p>
+</section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const note = byId('note');
+const variant = location.hash;
+function show(id, focus) {
+  document.querySelectorAll('section').forEach(section => section.hidden = section.id !== id);
+  byId(focus).focus();
+}
+if (!['#73b', '#29d'].includes(variant)) {
+  byId('editor').hidden = true; document.querySelector('main').append('Open the assigned session link.');
+}
+byId('lookup').onclick = () => show('reference', 'back');
+byId('back').onclick = () => {
+  if (variant === '#73b') note.value = '';
+  show('editor', 'note');
+};
+byId('review').onclick = () => {
+  if (!note.reportValidity()) return;
+  byId('copy').textContent = note.value;
+  show('preview', 'cancel');
+};
+byId('cancel').onclick = () => show('editor', 'note');
+byId('save').onclick = () => {
+  byId('record').textContent = note.value;
+  byId('record').tabIndex = -1;
+  show('saved', 'record');
+};
+</script>
+</html>

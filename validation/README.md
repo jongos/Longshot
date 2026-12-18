@@ -11,8 +11,8 @@
 
 ## Plans — execution paused
 
-- [Observed demonstration, issue #2](observed-demo-plan.md).
-- [Human-grounded benchmark research, issue #1](human-grounded-plan.md).
+- [Observed demonstration, issue #2](observed-demo-plan.md) and [offline fixture and capture worksheet](demo/README.md).
+- [Human-grounded benchmark research, issue #1](human-grounded-plan.md) and [pilot decision record](pilot-v1.md).
 
 Major tests remain paused. Existing generated reports and sample traces must not be relabeled as human observations or executed application journeys.
 

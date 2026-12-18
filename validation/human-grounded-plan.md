@@ -1,5 +1,7 @@
 # Human-Grounded Evaluation Plan
 
+[Decision record and frozen pilot rules, version 1](pilot-v1.md) supersede the preliminary shortlist below for execution decisions.
+
 Status: research and design only. No major benchmark, recruitment or human study is authorized or reported as completed by this plan.
 
 ## Evidence to Seek
