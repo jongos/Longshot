@@ -1,5 +1,7 @@
 # Human-Grounded Evaluation Plan
 
+> **Historical planning notes.** See the [active roadmap](../ROADMAP.md) for priorities and the [frozen pilot protocol](pilot-v1.md) for the detailed procedure. Execution remains paused.
+
 [Decision record and frozen pilot rules, version 1](pilot-v1.md) supersede the preliminary shortlist below for execution decisions.
 
 Status: research and design only. No major benchmark, recruitment or human study is authorized or reported as completed by this plan.

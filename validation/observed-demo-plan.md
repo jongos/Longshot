@@ -1,5 +1,7 @@
 # Observed demonstration plan — issue #2
 
+> **Historical planning notes.** See the [active roadmap](../ROADMAP.md) for priorities and the [capture worksheet](demo/README.md) for the detailed procedure. Execution remains paused.
+
 The [offline fixture and capture worksheet](demo/README.md) are prepared. Execution and independent replay remain paused. No observations have been collected.
 
 ## Bounded demonstration

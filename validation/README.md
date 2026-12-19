@@ -9,7 +9,9 @@
 - [Semantic review cases](semantic-review.md), [task selection](task-selection-review.md), and [workflow friction](workflow-friction.md): authored contract cases; not executed browser benchmarks.
 - [Website checks](website-launch.md): historical landing-page checks, not skill reliability evidence.
 
-## Plans — execution paused
+## Supporting protocols — execution paused
+
+The [Longshot roadmap](../ROADMAP.md) sets priorities and acceptance criteria.
 
 - [Observed demonstration, issue #2](observed-demo-plan.md) and [offline fixture and capture worksheet](demo/README.md).
 - [Human-grounded benchmark research, issue #1](human-grounded-plan.md) and [pilot decision record](pilot-v1.md).

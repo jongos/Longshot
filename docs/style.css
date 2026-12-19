@@ -6,3 +6,15 @@
 .family-editorial{max-width:72rem;margin:3rem auto;padding:2rem clamp(1rem,4vw,3rem);border-top:1px solid currentColor}.family-editorial p{max-width:65ch;line-height:1.65}.family-editorial h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15}.family-editorial a{text-decoration:underline;text-underline-offset:.2em}
 
 .guide-default .section-label{color:var(--white)}.guide-example[open]>div{padding-top:14px}
+
+.hero h1{font-size:min(8vw,7.2rem)}
+.manifest-link{display:inline-block;margin:0 0 1.5rem 1.25rem;font-weight:600}
+.manifesto h2{max-width:20ch}
+.manifesto ol{padding:0;list-style:none;counter-reset:principle;margin:2.5rem 0}
+.manifesto li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem 1.2rem;padding:1.6rem 0;border-top:1px solid var(--line);counter-increment:principle}
+.manifesto li::before{content:counter(principle,decimal-leading-zero);color:var(--accent);font: .88rem ui-monospace,monospace;padding-top:.25rem}
+.manifesto li p,.manifesto li h3{grid-column:2;margin:0;max-width:56ch}
+.manifesto li:last-child{border-bottom:1px solid var(--line)}
+.manifest-links{display:flex;gap:1rem 2rem;flex-wrap:wrap}
+@media(max-width:980px){.manifest-link{display:block;width:fit-content;margin-left:0}}
+@media(max-width:800px){.hero h1{font-size:15vw}.manifesto li{gap:.6rem}.manifesto li p{grid-column:1/-1}}

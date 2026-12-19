@@ -4,9 +4,13 @@
 
 **UI/UX Testing for Agents**
 
-Longshot gives your agent a job to do in your app or website. It follows the visible route, checks the result and shows you where the workflow breaks down. Let it choose the tasks or give it a role and a goal.
+## Beyond the Happy Path
 
-[Get started](#give-it-a-goal) · [Read a sample report](examples/synthetic-evidence-bundle/report.md) · [Visit the website](https://jongos.github.io/Longshot/)
+**Give your AI agent the ability to question its own work.**
+
+Longshot tests an app or website by following the cues on screen. It checks whether the result matches the goal, shows where the journey broke down and gives you steps to verify a fix. Let it choose the tasks or give it a role and a goal.
+
+[Get started](#give-it-a-goal) · [Manifesto](#the-longshot-manifesto) · [Roadmap](ROADMAP.md) · [Sample report](examples/synthetic-evidence-bundle/report.md) · [Website](https://jongos.github.io/Longshot/)
 
 ## Put It to Work
 
@@ -82,6 +86,28 @@ Longshot provides an agent walkthrough. Claims about how people feel or how ofte
 
 - [Draft editor demo](validation/demo/README.md) — two offline variants and a replay worksheet are ready. Capture and independent review are pending.
 - [Benchmark plan](validation/pilot-v1.md) — candidate sources, scoring rules and a bounded comparison with a plain agent prompt. No human benchmark results are claimed.
+
+## The Longshot Manifesto
+
+**The person who built it already knows how it works.**
+
+The builder knows where to click, what “Save” means and where a draft goes. An agent that built the interface can carry those same assumptions into a review. Give Longshot the job of finding the draft again. Let the interface explain how.
+
+**Begin with a purpose.** Start with what someone needs to accomplish. If the goal is to resume a draft, check whether the unfinished work is still there when they return.
+
+**Question the obvious.** A familiar icon can hide a surprising action. An unconventional control can work well. Judge both by the clues they give and what happens next.
+
+**Follow the consequences.** A click is an action. A confirmation is a message. Completion is an outcome. Follow the task until the result can be verified or the evidence runs out.
+
+**Protect what works.** Before removing a step, ask what it protects. A warning before replacing a draft may be the only chance to keep hours of work.
+
+**Make criticism accountable.** Show the action, the result and why it matters. Explain what would change the conclusion. Leave room for the original design to be right.
+
+Longshot reports what an agent observed. Understanding how people think, feel and behave still requires people.
+
+**Test the intention. Challenge the assumptions. Show the evidence.**
+
+The [Hex Men manifesto](https://github.com/jongos/Hex-Men#the-hex-men-manifesto) asks agents to explain their design decisions. Longshot asks what happened when someone tried to use the result. [Explore the roadmap](ROADMAP.md).
 
 ## In the Hex Men Family
 

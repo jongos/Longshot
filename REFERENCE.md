@@ -168,7 +168,7 @@ Automatic mode selects a small set of important tasks from authorized context, w
 
 The [walkthrough](skills/longshot-human-centered-ui/references/walkthrough-protocol.md) adds costly-success and decision-information checks, separate assessment of recommendations, and optional use of reviewed finding feedback. Feedback is retained only when supplied or authorized, with evidence and disagreement preserved.
 
-Development plans: [observed demonstration](validation/observed-demo-plan.md), [human-grounded evaluation](validation/human-grounded-plan.md), and [task-selection contract review](validation/task-selection-review.md). Fixture and major benchmark execution remain paused.
+The [Longshot roadmap](ROADMAP.md) sets development priorities. Supporting records include the [observed demonstration](validation/observed-demo-plan.md), [human-grounded evaluation](validation/human-grounded-plan.md), and [task-selection contract review](validation/task-selection-review.md). Fixture and major benchmark execution remain paused.
 
 Longshot reviews the meaning of evidence as well as report structure. Renamed controls can retain finding IDs; uncertain matches and split/merge history stay explicit. Resolution requires comparable evidence for the original obstacle, acceptance condition and behavior worth preserving. Screenshot and accessibility-tree evidence cannot establish untested keyboard, screen-reader or persistence behavior.
 
@@ -180,7 +180,7 @@ The [bounded recommendation cycle](validation/recommendation-cycle-2026-10-24/RE
 
 Current validation includes structural checks and small synthetic text-packet exercises. The [original record](validation/RESULTS.md) and [rename/independent-role check](validation/rename-independent-role.md) state exactly what ran. They do not establish broad reliability on rendered applications.
 
-The [walkthrough protocol update](validation/walkthrough-protocol.md) records the limited checks for first-encounter isolation, evidence provenance and recommendation safeguards. Human-grounded benchmark research is planned; a held-out human comparison has not been run. The [evaluation plan](validation/human-grounded-plan.md) defines what would count as stronger evidence without presenting future tests as completed work.
+The [walkthrough protocol update](validation/walkthrough-protocol.md) records the limited checks for first-encounter isolation, evidence provenance and recommendation safeguards. Human-grounded benchmark research is planned; a held-out human comparison has not been run. The [pilot protocol](validation/pilot-v1.md) defines what would count as stronger evidence without presenting future tests as completed work.
 
 Agent observations are not human participant evidence. Longshot cannot infer human confusion, satisfaction or success rates from its own behavior. Automated accessibility checks and agent keyboard tests do not constitute a complete accessibility assessment.
 
