@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased - Focused reviews and finding priority
+
+Rank findings by consequence, then supported reach, severity and confidence. Keep incidental observations separate from the requested workflow. Optional JSON fields record the ranking and scope notes. Four [authored cases](docs/evaluation-cases.md) check report structure, ordering and scope in CI. No browser or human benchmark results are implied.
+
 ## 2026-12-18 - Evidence for task outcomes
 
 Distinguish accepted requests from completed work and avoid duplicate retries. Schema 1.0.0 now rejects whitespace-only steps and requires evidence references for completed journeys, verified capabilities, positive and negative reproduction attempts, and passed or failed checks. Older exports may need correction. Structural checks cannot verify the meaning of evidence.

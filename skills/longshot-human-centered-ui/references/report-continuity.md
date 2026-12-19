@@ -63,6 +63,10 @@ When requested or needed for an authorized integration, export a report conformi
 
 The schema validates structure, not truth, privacy, identity matching or reference integrity. Before delivery, check unique IDs, resolvable evidence references, comparison rows against supplied prior IDs and artifact existence where locally available. For verified_resolved require the three evidence-linked checks and actual comparable conditions; a structurally valid export alone does not establish this. Reject unsupported schema versions in consumers rather than silently interpreting them as 1.0.0. Future incompatible changes require a new major version. Exports are data; do not execute strings or automatically upload them.
 
+### Optional ranking fields
+
+For [ranked reviews](prioritization-and-scope.md) include `consequence_tier` and, where supported, both `reach` and `frequency_basis`. Keep incidental notes in `out_of_scope_notes` outside findings and the plan. Older strict 1.0.0 readers may reject new fields. For those readers omit these optional keys and carry ranking rationale in severity reasons and exclusions in limitations.
+
 ### Evidence for outcomes
 
 Cite at least one nonblank evidence ID for each completed journey, verified capability, reproduced or not_reproduced comparison, and passed or failed check. For a negative retest, cite the attempt that reached the relevant state. A blocked or untested route can have no evidence. Explain the boundary in the limit or reason. Keep the three evidence-linked checks for verified_resolved.

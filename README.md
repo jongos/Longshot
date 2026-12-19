@@ -15,6 +15,14 @@ Longshot gives your agent a job to do in your app or website. It follows the vis
 - **When “done” is unclear:** distinguish a success message from a result that can actually be found and used.
 - **Beyond the default path:** examine relevant keyboard, zoom and narrow-screen conditions.
 
+### What should I fix first?
+
+If you ask about checkout Save, Longshot keeps the review on that control. A keyboard issue mentioned in the supplied header notes can go under **Out of scope** without starting a navigation audit.
+
+Blocked tasks come first, followed by misleading outcomes, recoverable friction and polish. Within a group, Longshot uses evidence about affected workflows, then severity and confidence. A single walkthrough cannot establish how common a problem is.
+
+[Explore four example reviews](docs/evaluation-cases.md) · [See the ranking rules](skills/longshot-human-centered-ui/references/prioritization-and-scope.md)
+
 ### What counts as done?
 
 Suppose an export screen says “Queued.” The same evidence supports different conclusions depending on your goal.
