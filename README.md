@@ -48,8 +48,16 @@ On follow-up reviews, Longshot retests the original problem and tracks resolved,
 
 **Automatic by default:** Longshot chooses relevant journeys from the interface and context. **Guided when you want:** define roles, workflows, priorities or success criteria. Provide as much or as little direction as you need.
 
+**Install from the current repository** with the [Skills CLI](https://skills.sh/docs). This command follows the default branch.
+
 ```sh
 npx skills add jongos/Longshot --skill longshot-human-centered-ui
+```
+
+**Install the v0.1.0 preview** if you need that exact version. Download the source ZIP from the [v0.1.0 release](https://github.com/jongos/Longshot/releases/tag/v0.1.0), extract it and open a terminal in the folder containing `skills/`. Run this command there.
+
+```sh
+npx skills add . --skill longshot-human-centered-ui
 ```
 
 ```text

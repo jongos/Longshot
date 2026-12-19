@@ -54,10 +54,16 @@ Longshot chooses relevant conditions rather than expanding every request into a 
 
 ## Install and Invoke
 
-With the [Skills CLI](https://skills.sh/docs):
+**Install from the current repository** with the [Skills CLI](https://skills.sh/docs). This command follows the default branch.
 
 ```sh
 npx skills add jongos/Longshot --skill longshot-human-centered-ui
+```
+
+**Install the v0.1.0 preview** if you need that exact version. Download the source ZIP from the [v0.1.0 release](https://github.com/jongos/Longshot/releases/tag/v0.1.0), extract it and open a terminal in the folder containing `skills/`. Run this command there.
+
+```sh
+npx skills add . --skill longshot-human-centered-ui
 ```
 
 Or copy `skills/longshot-human-centered-ui` into your agent's discoverable skills directory. For Codex, use `~/.codex/skills/longshot-human-centered-ui/`.
