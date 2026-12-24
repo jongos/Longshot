@@ -66,7 +66,7 @@ npx skills add jongos/Longshot --skill longshot-human-centered-ui
 npx skills add . --skill longshot-human-centered-ui
 ```
 
-Or copy `skills/longshot-human-centered-ui` into your agent's discoverable skills directory. For Codex, use `~/.codex/skills/longshot-human-centered-ui/`.
+For manual setup, copy the complete `longshot-human-centered-ui` folder from `skills/` into your agent’s skills directory. For Codex, create `.agents/skills` under your home folder or the project root. Choose one location and check for `.agents/skills/longshot-human-centered-ui/SKILL.md` under that root.
 
 ```text
 Use $longshot-human-centered-ui to test this demo app.
